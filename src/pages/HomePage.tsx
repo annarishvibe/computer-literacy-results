@@ -139,7 +139,7 @@ export function HomePage() {
         <div className="mb-2.5 flex items-end justify-between gap-3">
           <h2 className="text-[13px] font-semibold uppercase tracking-[0.16em] text-white/80">Последние итоги</h2>
           {groups.length > 0 ? (
-            <Link to="/archive" className="text-[13px] font-semibold text-white/85 underline decoration-white/40 underline-offset-4 transition hover:underline">
+            <Link to="/archive" className="inline-flex min-h-[36px] items-center text-[13px] font-semibold text-white/85 underline decoration-white/40 underline-offset-4 transition hover:underline">
               Весь архив
             </Link>
           ) : null}

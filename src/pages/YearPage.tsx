@@ -193,7 +193,7 @@ export function YearPage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/50">Общие итоги за год</p>
             <p className="mt-1 text-[14px] font-semibold text-ink">{group.year} год</p>
           </div>
-          <div className="grid w-full grid-cols-3 gap-2 sm:max-w-sm">
+          <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-3 sm:max-w-md">
             <Metric label="Пользователи" value={group.users} tone="users" compact />
             <Metric label="Посещения" value={group.visits} tone="visits" compact />
             <Metric label="Занятия" value={group.lessons} tone="lessons" compact />
