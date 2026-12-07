@@ -1,32 +1,93 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import type { EmailOtpType } from '@supabase/supabase-js';
 import { useAuth } from '../context/AuthContext';
 import { Logo, Screen } from '../components/Layout';
-import { AlertIcon, CheckIcon, SpinnerIcon } from '../components/Icons';
+import { TextField } from '../components/TextField';
+import { AlertIcon, CheckIcon, MailIcon, SpinnerIcon } from '../components/Icons';
+
+const OTP_TYPES: EmailOtpType[] = ['signup', 'email', 'recovery', 'invite', 'magiclink', 'email_change'];
+
+function parseOtpType(value: string | null): EmailOtpType {
+  return OTP_TYPES.includes(value as EmailOtpType) ? (value as EmailOtpType) : 'signup';
+}
 
 /**
- * Страница после перехода по ссылке подтверждения email.
- * Supabase сам разбирает токен из адреса (detectSessionInUrl), здесь показываем результат.
+ * Страница после перехода по ссылке из письма.
+ *
+ * Поддерживаются оба варианта ссылок Supabase:
+ *  - `?token_hash=...&type=signup` — проверяем сами через verifyOtp,
+ *    работает в любом браузере и на любом устройстве;
+ *  - `#access_token=...` — Supabase разбирает токены сам (detectSessionInUrl).
  */
 export function AuthConfirmPage() {
-  const { session, loading, recoveryMode } = useAuth();
+  const { session, loading, recoveryMode, confirmEmailLink, resendConfirmation } = useAuth();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+
+  const tokenHash = params.get('token_hash');
+  const otpType = parseOtpType(params.get('type'));
+  const urlError = params.get('error_description') || params.get('error');
+
+  const [phase, setPhase] = useState<'idle' | 'verifying' | 'done' | 'error'>(
+    tokenHash ? 'verifying' : 'idle',
+  );
+  const [message, setMessage] = useState<string | null>(
+    urlError ? 'Ссылка недействительна или устарела. Запросите новое письмо.' : null,
+  );
   const [graceOver, setGraceOver] = useState(false);
+  const [email, setEmail] = useState('');
+  const [resendBusy, setResendBusy] = useState(false);
+  const [resendSent, setResendSent] = useState(false);
+  const [resendError, setResendError] = useState<string | null>(null);
+  const started = useRef(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setGraceOver(true), 4000);
+    const timer = window.setTimeout(() => setGraceOver(true), 6000);
     return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
+    if (!tokenHash || started.current) return;
+    started.current = true;
+    confirmEmailLink(tokenHash, otpType)
+      .then(() => setPhase('done'))
+      .catch((error: unknown) => {
+        setPhase('error');
+        setMessage(error instanceof Error ? error.message : 'Не удалось подтвердить почту.');
+      });
+  }, [tokenHash, otpType, confirmEmailLink]);
+
+  useEffect(() => {
     if (!session) return;
     const timer = window.setTimeout(() => {
-      navigate(recoveryMode ? '/reset-password' : '/', { replace: true });
-    }, 1600);
+      navigate(recoveryMode || otpType === 'recovery' ? '/reset-password' : '/', { replace: true });
+    }, 1400);
     return () => window.clearTimeout(timer);
-  }, [session, recoveryMode, navigate]);
+  }, [session, recoveryMode, otpType, navigate]);
 
-  const pending = loading || (!session && !graceOver);
+  async function handleResend(event: FormEvent) {
+    event.preventDefault();
+    if (resendBusy) return;
+    const value = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+      setResendError('Введите корректный адрес электронной почты.');
+      return;
+    }
+    setResendBusy(true);
+    setResendError(null);
+    try {
+      await resendConfirmation(value);
+      setResendSent(true);
+    } catch (error) {
+      setResendError(error instanceof Error ? error.message : 'Не удалось отправить письмо.');
+    } finally {
+      setResendBusy(false);
+    }
+  }
+
+  const success = Boolean(session) || phase === 'done';
+  const pending = !success && phase !== 'error' && (phase === 'verifying' || loading || !graceOver);
 
   return (
     <Screen>
@@ -34,8 +95,22 @@ export function AuthConfirmPage() {
         <div className="mb-5 flex justify-center">
           <Logo size="lg" />
         </div>
-        <div className="glass glass-strong animate-fade-up rounded-[32px] p-7 text-center shadow-lift">
-          {pending ? (
+        <div className="glass glass-strong animate-fade-up rounded-[32px] p-6 text-center shadow-lift sm:p-7">
+          {success ? (
+            <>
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-500/85 text-white shadow-lg shadow-emerald-800/25">
+                <CheckIcon className="h-8 w-8" />
+              </div>
+              <h1 className="text-[22px] font-semibold tracking-tight text-ink">
+                {recoveryMode || otpType === 'recovery' ? 'Почта подтверждена' : 'Аккаунт активирован'}
+              </h1>
+              <p className="mt-2 text-[14.5px] text-ink/65">
+                {recoveryMode || otpType === 'recovery'
+                  ? 'Сейчас можно задать новый пароль.'
+                  : 'Почта подтверждена. Открываем приложение…'}
+              </p>
+            </>
+          ) : pending ? (
             <>
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-white/60 text-brand-700">
                 <SpinnerIcon className="h-8 w-8" />
@@ -43,27 +118,44 @@ export function AuthConfirmPage() {
               <h1 className="text-[22px] font-semibold tracking-tight text-ink">Подтверждаем почту…</h1>
               <p className="mt-2 text-[14.5px] text-ink/65">Это займёт несколько секунд.</p>
             </>
-          ) : session ? (
-            <>
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-500/85 text-white shadow-lg shadow-emerald-800/25">
-                <CheckIcon className="h-8 w-8" />
-              </div>
-              <h1 className="text-[22px] font-semibold tracking-tight text-ink">
-                {recoveryMode ? 'Почта подтверждена' : 'Аккаунт активирован'}
-              </h1>
-              <p className="mt-2 text-[14.5px] text-ink/65">Открываем приложение…</p>
-            </>
           ) : (
             <>
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/25 text-amber-800">
                 <AlertIcon className="h-7 w-7" />
               </div>
               <h1 className="text-[21px] font-semibold tracking-tight text-ink">Ссылка не сработала</h1>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/70">
-                Возможно, ссылка уже использована или истекла. Войдите в аккаунт — если почта не подтверждена,
-                мы предложим отправить письмо повторно.
+              <p className="mt-2 text-[14px] leading-relaxed text-ink/70">
+                {message ?? 'Ссылка уже использована или истекла. Запросите новое письмо — оно придёт на вашу почту.'}
               </p>
-              <Link to="/login" className="btn btn-primary mt-5 h-[54px] w-full text-[15px]">
+
+              {otpType !== 'recovery' ? (
+                <form onSubmit={handleResend} className="mt-5 space-y-3 text-left" noValidate>
+                  <TextField
+                    label="Электронная почта"
+                    type="email"
+                    value={email}
+                    onChange={setEmail}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    inputMode="email"
+                    icon={<MailIcon className="h-[18px] w-[18px]" />}
+                    error={resendError}
+                    required
+                  />
+                  <button type="submit" disabled={resendBusy} className="btn btn-primary h-[54px] w-full text-[15px]">
+                    {resendBusy ? <SpinnerIcon /> : <MailIcon className="h-5 w-5" />}
+                    {resendBusy ? 'Отправляем…' : 'Отправить письмо повторно'}
+                  </button>
+                  {resendSent ? (
+                    <p className="flex items-start gap-1.5 rounded-2xl bg-emerald-100/70 px-3.5 py-3 text-left text-[13px] font-medium leading-snug text-emerald-900">
+                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                      Письмо отправлено. Перейдите по ссылке из него — теперь она работает в любом браузере.
+                    </p>
+                  ) : null}
+                </form>
+              ) : null}
+
+              <Link to="/login" className="btn btn-ghost mt-3 h-[52px] w-full text-[15px]">
                 Перейти ко входу
               </Link>
             </>

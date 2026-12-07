@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { Session, User } from '@supabase/supabase-js';
+import type { EmailOtpType, Session, User } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { fetchProfile } from '../lib/data';
 import { getSavedPasskey, registerPasskey, removeSavedPasskey, syncStoredPasskeyToken } from '../lib/passkeys';
@@ -29,6 +29,7 @@ interface AuthContextValue {
   sendPasswordReset: (email: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
   resendConfirmation: (email: string) => Promise<void>;
+  confirmEmailLink: (tokenHash: string, type: EmailOtpType) => Promise<void>;
   enablePasskey: () => Promise<void>;
   disablePasskey: () => void;
   clearRecoveryMode: () => void;
@@ -65,6 +66,12 @@ function translateAuthError(message: string, code?: string): string {
   }
   if (text.includes('same password')) {
     return 'Новый пароль должен отличаться от текущего.';
+  }
+  if (text.includes('code verifier') || text.includes('pkce')) {
+    return 'Ссылка открыта в другом браузере. Запросите новое письмо и откройте его в том же браузере, где регистрировались.';
+  }
+  if (text.includes('link is invalid') || text.includes('token has expired') || text.includes('otp_expired')) {
+    return 'Ссылка недействительна или устарела. Запросите новое письмо.';
   }
   return message;
 }
@@ -156,11 +163,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     if (error) throw new Error(translateAuthError(error.message, error.code));
 
+    // Если подтверждение почты включено, Supabase не создаёт сессию — выходить не нужно.
+    // Раньше здесь вызывался signOut, который вместе с сессией удалял PKCE code verifier
+    // и делал ссылку из письма нерабочей.
     const needsConfirmation = Boolean(data.user && !data.user.email_confirmed_at);
-    if (needsConfirmation) {
-      await supabase.auth.signOut({ scope: 'local' });
-    }
     return { needsConfirmation };
+  }, []);
+
+  /**
+   * Подтверждение почты по ссылке вида /auth/confirm?token_hash=...&type=signup.
+   * Работает в любом браузере и на любом устройстве.
+   */
+  const confirmEmailLink = useCallback(async (tokenHash: string, type: EmailOtpType) => {
+    const { data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
+    if (error) throw new Error(translateAuthError(error.message, error.code));
+    if (!data.session) {
+      throw new Error('Ссылка недействительна или устарела. Запросите новое письмо.');
+    }
+    if (type === 'recovery') setRecoveryMode(true);
   }, []);
 
   const signOut = useCallback(async () => {
@@ -225,6 +245,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sendPasswordReset,
       updatePassword,
       resendConfirmation,
+      confirmEmailLink,
       enablePasskey,
       disablePasskey,
       clearRecoveryMode: () => setRecoveryMode(false),
@@ -243,6 +264,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sendPasswordReset,
       updatePassword,
       resendConfirmation,
+      confirmEmailLink,
       enablePasskey,
       disablePasskey,
       loadProfile,

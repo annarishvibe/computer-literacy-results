@@ -19,7 +19,11 @@ export const supabase = createClient(
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true,
-      flowType: 'pkce',
+      // Ссылки из писем подтверждения и сброса пароля должны открываться
+      // в любом браузере и на любом устройстве. В implicit-режиме токены
+      // приходят во фрагменте адреса и не зависят от хранилища браузера,
+      // где выполнялась регистрация (в отличие от PKCE code verifier).
+      flowType: 'implicit',
       storageKey: 'cla-itogi-auth',
     },
     global: {
