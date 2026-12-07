@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { useAuth } from '../context/AuthContext';
+import { initialAuthHashError } from '../lib/supabase';
 import { Logo, Screen } from '../components/Layout';
 import { TextField } from '../components/TextField';
 import { AlertIcon, CheckIcon, MailIcon, SpinnerIcon } from '../components/Icons';
@@ -27,13 +28,24 @@ export function AuthConfirmPage() {
 
   const tokenHash = params.get('token_hash');
   const otpType = parseOtpType(params.get('type'));
-  const urlError = params.get('error_description') || params.get('error');
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const urlError =
+    params.get('error_description') ||
+    params.get('error') ||
+    hashParams.get('error_description') ||
+    hashParams.get('error') ||
+    initialAuthHashError;
+  const urlErrorCode = params.get('error_code') || hashParams.get('error_code') || '';
 
   const [phase, setPhase] = useState<'idle' | 'verifying' | 'done' | 'error'>(
-    tokenHash ? 'verifying' : 'idle',
+    tokenHash ? 'verifying' : urlError ? 'error' : 'idle',
   );
   const [message, setMessage] = useState<string | null>(
-    urlError ? 'Ссылка недействительна или устарела. Запросите новое письмо.' : null,
+    urlError
+      ? urlErrorCode === 'otp_expired'
+        ? 'Срок действия ссылки истёк или она уже использована. Запросите новое письмо.'
+        : initialAuthHashError ?? 'Ссылка недействительна. Запросите новое письмо.'
+      : null,
   );
   const [graceOver, setGraceOver] = useState(false);
   const [email, setEmail] = useState('');

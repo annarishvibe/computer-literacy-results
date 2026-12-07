@@ -1,5 +1,5 @@
 /* Сервис-воркер: офлайн-оболочка и кеширование ресурсов приложения. */
-const CACHE = 'cla-itogi-v1';
+const CACHE = 'cla-itogi-v2';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
@@ -26,8 +26,10 @@ self.addEventListener('fetch', (event) => {
   // Запросы к Supabase идут на другой origin и не кешируются.
 
   if (request.mode === 'navigate') {
+    // Всегда сначала сеть и без HTTP-кеша, чтобы после обновления приложения
+    // пользователь сразу получал свежую оболочку, а не старую версию.
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put('/index.html', copy));
