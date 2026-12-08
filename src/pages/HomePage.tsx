@@ -284,6 +284,16 @@ export function HomePage() {
         Компьютерная азбука · Итоги
         <br />
         Данные хранятся в Supabase и доступны только вам
+        <br />
+        Разработчик:{' '}
+        <a
+          href="https://github.com/annarishvibe"
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-white/80 underline decoration-white/35 underline-offset-2 transition hover:decoration-white/80"
+        >
+          Аришина А.А.
+        </a>
       </p>
     </Screen>
   );

@@ -173,6 +173,22 @@ export function AuthConfirmPage() {
             </>
           )}
         </div>
+        <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[12px] text-white/70">
+          <Link to="/" className="inline-flex min-h-[32px] items-center font-semibold underline decoration-white/40 underline-offset-2 transition hover:decoration-white">
+            ← На главную
+          </Link>
+          <span>
+            Разработчик:{' '}
+            <a
+              href="https://github.com/annarishvibe"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-white/90 underline decoration-white/40 underline-offset-2 transition hover:decoration-white"
+            >
+              Аришина А.А.
+            </a>
+          </span>
+        </p>
       </div>
     </Screen>
   );

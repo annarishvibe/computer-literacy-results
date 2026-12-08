@@ -33,6 +33,8 @@ export function AuthPage() {
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [resendBusy, setResendBusy] = useState(false);
   const [cooldown, setCooldown] = useState(0);
+  const [resendFromErrorBusy, setResendFromErrorBusy] = useState(false);
+  const [resendFromErrorNote, setResendFromErrorNote] = useState<string | null>(null);
 
   const [savedPasskey] = useState(() => getSavedPasskey());
   const [biometryReady, setBiometryReady] = useState(false);
@@ -70,6 +72,7 @@ export function AuthPage() {
     if (!validate()) return;
     setBusy(true);
     setErrors({});
+    setResendFromErrorNote(null);
     try {
       if (mode === 'signin') {
         await signIn(email, password);
@@ -126,7 +129,35 @@ export function AuthPage() {
     setSentTo(null);
     setPassword('');
     setConfirm('');
+    setResendFromErrorNote(null);
   }
+
+  async function handleResendFromError() {
+    if (resendFromErrorBusy || cooldown > 0) return;
+    const value = email.trim();
+    if (!EMAIL_RE.test(value)) {
+      setResendFromErrorNote('Введите адрес почты, указанный при регистрации.');
+      return;
+    }
+    setResendFromErrorBusy(true);
+    setResendFromErrorNote(null);
+    try {
+      await resendConfirmation(value);
+      setResendFromErrorNote('Письмо отправлено повторно. Проверьте почту и папку «Спам».');
+      setCooldown(45);
+    } catch (error) {
+      setResendFromErrorNote(error instanceof Error ? error.message : 'Не удалось отправить письмо.');
+    } finally {
+      setResendFromErrorBusy(false);
+    }
+  }
+
+  function goBack() {
+    if (window.history.length > 1) navigate(-1);
+    else navigate('/');
+  }
+
+  const emailNotConfirmed = Boolean(errors.form && /не подтверждена/i.test(errors.form));
 
   if (sentTo) {
     return (
@@ -168,6 +199,17 @@ export function AuthPage() {
           <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-[12px] text-white/70">
             <ShieldIcon className="h-3.5 w-3.5" />
             До подтверждения почты доступ к данным закрыт
+          </p>
+          <p className="mt-1.5 text-center text-[12px] text-white/70">
+            Разработчик:{' '}
+            <a
+              href="https://github.com/annarishvibe"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-white/90 underline decoration-white/40 underline-offset-2 transition hover:decoration-white"
+            >
+              Аришина А.А.
+            </a>
           </p>
         </div>
       </Screen>
@@ -268,9 +310,34 @@ export function AuthPage() {
             ) : null}
 
             {errors.form ? (
-              <div className="flex items-start gap-2 rounded-2xl bg-red-100/80 px-3.5 py-3 text-[13.5px] font-medium leading-snug text-red-800">
-                <AlertIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{errors.form}</span>
+              <div className="rounded-2xl bg-red-100/80 px-3.5 py-3 text-[13.5px] font-medium leading-snug text-red-800">
+                <div className="flex items-start gap-2">
+                  <AlertIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{errors.form}</span>
+                </div>
+
+                {emailNotConfirmed ? (
+                  <div className="mt-2.5 border-t border-red-900/10 pt-2.5">
+                    {cooldown > 0 ? (
+                      <p className="text-[12.5px] font-normal leading-relaxed text-red-800/80">
+                        Письмо можно отправить повторно через {cooldown} с.
+                      </p>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleResendFromError}
+                        disabled={resendFromErrorBusy}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 text-[12.5px] font-semibold underline decoration-red-800/40 underline-offset-4 transition hover:decoration-red-800 disabled:opacity-60"
+                      >
+                        {resendFromErrorBusy ? <SpinnerIcon className="h-3.5 w-3.5" /> : <MailIcon className="h-3.5 w-3.5" />}
+                        {resendFromErrorBusy ? 'Отправляем…' : 'Отправить письмо повторно'}
+                      </button>
+                    )}
+                    {resendFromErrorNote ? (
+                      <p className="mt-1.5 text-[12.5px] font-normal leading-relaxed text-red-900/80">{resendFromErrorNote}</p>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             ) : null}
 
@@ -279,14 +346,26 @@ export function AuthPage() {
               {busy ? 'Подождите…' : mode === 'signin' ? 'Войти' : 'Зарегистрироваться'}
             </button>
 
+            <div className="flex items-center justify-between gap-3">
+              <Link
+                to="/forgot-password"
+                className="inline-flex min-h-[36px] items-center text-[13px] font-semibold text-ink/60 underline decoration-white/50 underline-offset-4 transition hover:text-ink"
+              >
+                Забыли пароль?
+              </Link>
+              <button
+                type="button"
+                onClick={goBack}
+                className="inline-flex min-h-[36px] items-center text-[13px] font-semibold text-ink/60 underline decoration-white/50 underline-offset-4 transition hover:text-ink"
+              >
+                ← Вернуться назад
+              </button>
+            </div>
+
             <div className="flex items-center justify-between pt-1 text-[13.5px]">
-              {mode === 'signin' ? (
-                <Link to="/forgot-password" className="font-semibold text-ink/70 underline decoration-white/50 underline-offset-4 transition hover:text-ink">
-                  Забыли пароль?
-                </Link>
-              ) : (
-                <span className="text-ink/50">Письмо с подтверждением придёт на почту</span>
-              )}
+              <span className="text-ink/50">
+                {mode === 'signin' ? 'Нет аккаунта?' : 'Письмо с подтверждением придёт на почту'}
+              </span>
               <button
                 type="button"
                 onClick={() => switchMode(mode === 'signin' ? 'signup' : 'signin')}
@@ -298,9 +377,22 @@ export function AuthPage() {
           </form>
         </div>
 
-        <div className="mt-5 flex items-center justify-center gap-1.5 text-center text-[12px] text-white/70">
-          <ShieldIcon className="h-3.5 w-3.5" />
-          Данные хранятся в защищённом облаке Supabase
+        <div className="mt-5 space-y-1.5 text-center text-[12px] text-white/70">
+          <p className="flex items-center justify-center gap-1.5">
+            <ShieldIcon className="h-3.5 w-3.5" />
+            Данные хранятся в защищённом облаке Supabase
+          </p>
+          <p>
+            Разработчик:{' '}
+            <a
+              href="https://github.com/annarishvibe"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-white/90 underline decoration-white/40 underline-offset-2 transition hover:decoration-white"
+            >
+              Аришина А.А.
+            </a>
+          </p>
         </div>
         {savedPasskey && !biometryReady ? (
           <p className="mt-2 text-center text-[12px] text-white/60">
