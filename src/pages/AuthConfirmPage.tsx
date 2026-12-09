@@ -173,22 +173,25 @@ export function AuthConfirmPage() {
             </>
           )}
         </div>
-        <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[12px] text-white/70">
-          <Link to="/" className="inline-flex min-h-[32px] items-center font-semibold underline decoration-white/40 underline-offset-2 transition hover:decoration-white">
+        <div className="mx-auto mt-4 w-fit max-w-full rounded-2xl bg-white/55 px-4 py-2.5 text-center text-[12px] leading-relaxed text-ink/80 shadow-[0_10px_24px_-18px_rgba(8,34,92,0.55)] backdrop-blur-sm">
+          <Link
+            to="/"
+            className="inline-flex min-h-[32px] items-center font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-2 transition hover:decoration-brand-800"
+          >
             ← На главную
           </Link>
-          <span>
+          <span className="ml-3">
             Разработчик:{' '}
             <a
               href="https://github.com/annarishvibe"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-white/90 underline decoration-white/40 underline-offset-2 transition hover:decoration-white"
+              className="font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-2 transition hover:decoration-brand-800"
             >
               Аришина А.А.
             </a>
           </span>
-        </p>
+        </div>
       </div>
     </Screen>
   );

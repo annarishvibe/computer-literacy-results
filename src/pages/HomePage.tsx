@@ -280,21 +280,21 @@ export function HomePage() {
         </div>
       </section>
 
-      <p className="mt-5 text-center text-[11.5px] leading-relaxed text-white/60">
-        Компьютерная азбука · Итоги
-        <br />
-        Данные хранятся в Supabase и доступны только вам
-        <br />
-        Разработчик:{' '}
-        <a
-          href="https://github.com/annarishvibe"
-          target="_blank"
-          rel="noreferrer"
-          className="font-semibold text-white/80 underline decoration-white/35 underline-offset-2 transition hover:decoration-white/80"
-        >
-          Аришина А.А.
-        </a>
-      </p>
+      <div className="mx-auto mt-5 w-fit max-w-full rounded-2xl bg-white/55 px-4 py-3 text-center text-[11.5px] leading-relaxed text-ink/80 shadow-[0_10px_24px_-18px_rgba(8,34,92,0.55)] backdrop-blur-sm">
+        <p className="font-semibold text-ink/90">Компьютерная азбука · Итоги</p>
+        <p className="mt-0.5">Данные хранятся в Supabase и доступны только вам</p>
+        <p className="mt-0.5">
+          Разработчик:{' '}
+          <a
+            href="https://github.com/annarishvibe"
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-2 transition hover:decoration-brand-800"
+          >
+            Аришина А.А.
+          </a>
+        </p>
+      </div>
     </Screen>
   );
 }

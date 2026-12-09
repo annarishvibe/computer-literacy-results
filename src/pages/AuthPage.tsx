@@ -196,21 +196,23 @@ export function AuthPage() {
               </button>
             </div>
           </div>
-          <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-[12px] text-white/70">
-            <ShieldIcon className="h-3.5 w-3.5" />
-            До подтверждения почты доступ к данным закрыт
-          </p>
-          <p className="mt-1.5 text-center text-[12px] text-white/70">
-            Разработчик:{' '}
-            <a
-              href="https://github.com/annarishvibe"
-              target="_blank"
-              rel="noreferrer"
-              className="font-semibold text-white/90 underline decoration-white/40 underline-offset-2 transition hover:decoration-white"
-            >
-              Аришина А.А.
-            </a>
-          </p>
+          <div className="mx-auto mt-5 w-fit max-w-full rounded-2xl bg-white/55 px-4 py-2.5 text-center text-[12px] leading-relaxed text-ink/80 shadow-[0_10px_24px_-18px_rgba(8,34,92,0.55)] backdrop-blur-sm">
+            <p className="flex items-center justify-center gap-1.5">
+              <ShieldIcon className="h-3.5 w-3.5" />
+              До подтверждения почты доступ к данным закрыт
+            </p>
+            <p className="mt-1">
+              Разработчик:{' '}
+              <a
+                href="https://github.com/annarishvibe"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-2 transition hover:decoration-brand-800"
+              >
+                Аришина А.А.
+              </a>
+            </p>
+          </div>
         </div>
       </Screen>
     );
@@ -377,18 +379,18 @@ export function AuthPage() {
           </form>
         </div>
 
-        <div className="mt-5 space-y-1.5 text-center text-[12px] text-white/70">
+        <div className="mx-auto mt-5 w-fit max-w-full rounded-2xl bg-white/55 px-4 py-2.5 text-center text-[12px] leading-relaxed text-ink/80 shadow-[0_10px_24px_-18px_rgba(8,34,92,0.55)] backdrop-blur-sm">
           <p className="flex items-center justify-center gap-1.5">
             <ShieldIcon className="h-3.5 w-3.5" />
             Данные хранятся в защищённом облаке Supabase
           </p>
-          <p>
+          <p className="mt-1">
             Разработчик:{' '}
             <a
               href="https://github.com/annarishvibe"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-white/90 underline decoration-white/40 underline-offset-2 transition hover:decoration-white"
+              className="font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-2 transition hover:decoration-brand-800"
             >
               Аришина А.А.
             </a>
