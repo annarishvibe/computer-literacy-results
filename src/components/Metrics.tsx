@@ -23,7 +23,7 @@ export function Metric({ label, value, tone = 'users', compact = false }: Metric
         <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${config.bg} ${config.color}`}>
           <Icon className="h-4 w-4" />
         </span>
-        <span className="text-[11px] font-semibold uppercase leading-tight tracking-[0.05em] text-ink/55 sm:text-[11px] sm:tracking-[0.06em]">
+        <span className="text-[11px] font-semibold uppercase leading-tight tracking-[0.05em] text-ink/75 sm:text-[11px] sm:tracking-[0.06em]">
           {label}
         </span>
       </div>

@@ -82,7 +82,7 @@ export function ConfirmDialog({
           {title}
         </h2>
         {description ? (
-          <p id="confirm-description" className="mt-2 text-center text-[14.5px] leading-relaxed text-ink/70">
+          <p id="confirm-description" className="mt-2 text-center text-[14.5px] leading-relaxed text-ink/85">
             {description}
           </p>
         ) : null}

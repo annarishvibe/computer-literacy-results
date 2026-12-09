@@ -36,7 +36,7 @@ export function PasswordField({
       </label>
       <div className="relative">
         {showLock ? (
-          <span className="pointer-events-none absolute left-[14px] top-1/2 -translate-y-1/2 text-ink/40">
+          <span className="pointer-events-none absolute left-[14px] top-1/2 -translate-y-1/2 text-ink/60">
             <LockIcon className="h-[18px] w-[18px]" />
           </span>
         ) : null}
@@ -56,7 +56,7 @@ export function PasswordField({
         <button
           type="button"
           onClick={() => setVisible((prev) => !prev)}
-          className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink/55 transition hover:bg-white/45 hover:text-ink active:scale-95"
+          className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink/75 transition hover:bg-white/45 hover:text-ink active:scale-95"
           aria-label={visible ? 'Скрыть пароль' : 'Показать пароль'}
           title={visible ? 'Скрыть пароль' : 'Показать пароль'}
           tabIndex={-1}
@@ -69,7 +69,7 @@ export function PasswordField({
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="mt-1.5 text-[12.5px] text-ink/55">
+        <p id={`${id}-hint`} className="mt-1.5 text-[12.5px] text-ink/75">
           {hint}
         </p>
       ) : null}

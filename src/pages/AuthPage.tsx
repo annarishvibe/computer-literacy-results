@@ -168,12 +168,12 @@ export function AuthPage() {
               <MailIcon className="h-8 w-8" />
             </div>
             <h1 className="text-[24px] font-semibold tracking-tight text-ink">Проверьте почту</h1>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-ink/70">
+            <p className="mt-2 text-[14.5px] leading-relaxed text-ink/80">
               Мы отправили ссылку для подтверждения на{' '}
               <span className="font-semibold text-ink">{sentTo}</span>. Перейдите по ссылке из письма —
               после этого аккаунт активируется.
             </p>
-            <p className="mt-3 rounded-2xl bg-white/45 px-4 py-3 text-[13px] leading-relaxed text-ink/65">
+            <p className="mt-3 rounded-2xl bg-white/55 px-4 py-3 text-[13px] leading-relaxed text-ink/80">
               Письма нет? Проверьте папку «Спам» и правильность адреса. Отправить письмо повторно можно
               через минуту.
             </p>
@@ -223,10 +223,10 @@ export function AuthPage() {
       <div className="mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-[440px] flex-col justify-center py-6">
         <div className="mb-6 flex flex-col items-center text-center animate-fade-up">
           <Logo size="lg" />
-          <h1 className="mt-4 text-[19px] font-semibold uppercase leading-tight tracking-[0.2em] text-white drop-shadow-[0_2px_10px_rgba(8,34,92,0.35)] sm:text-[21px]">
+          <h1 className="mt-4 text-[19px] font-semibold uppercase leading-tight tracking-[0.2em] text-white drop-shadow-[0_3px_14px_rgba(8,34,92,0.55)] sm:text-[21px]">
             Компьютерная азбука
           </h1>
-          <p className="mt-1.5 text-[15px] font-medium tracking-[0.3em] text-white/85 uppercase">Итоги</p>
+          <p className="mt-1.5 text-[15px] font-semibold uppercase tracking-[0.3em] text-white drop-shadow-[0_2px_10px_rgba(8,34,92,0.5)]">Итоги</p>
         </div>
 
         <div className="glass glass-strong animate-fade-up rounded-[32px] p-5 shadow-lift sm:p-7">
@@ -241,7 +241,7 @@ export function AuthPage() {
                 className={`rounded-[14px] py-2.5 text-[14px] font-semibold transition-all duration-300 ${
                   mode === item
                     ? 'bg-white/85 text-brand-700 shadow-[0_6px_16px_-10px_rgba(8,34,92,0.6)]'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-ink/80 hover:text-ink'
                 }`}
               >
                 {item === 'signin' ? 'Вход' : 'Регистрация'}
@@ -261,7 +261,7 @@ export function AuthPage() {
                 {passkeyBusy ? 'Проверяем Face ID…' : 'Войти по Face ID'}
               </button>
               {savedPasskey.email ? (
-                <p className="mt-2 text-center text-[12px] text-ink/55">{savedPasskey.email}</p>
+                <p className="mt-2 text-center text-[12px] text-ink/75">{savedPasskey.email}</p>
               ) : null}
               {passkeyError ? (
                 <p className="mt-2 flex items-start gap-1.5 rounded-xl bg-red-100/70 px-3 py-2 text-[12.5px] font-medium text-red-800">
@@ -269,7 +269,7 @@ export function AuthPage() {
                   {passkeyError}
                 </p>
               ) : null}
-              <div className="my-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/40">
+              <div className="my-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/60">
                 <span className="h-px flex-1 bg-ink/15" />
                 или по паролю
                 <span className="h-px flex-1 bg-ink/15" />
@@ -351,21 +351,21 @@ export function AuthPage() {
             <div className="flex items-center justify-between gap-3">
               <Link
                 to="/forgot-password"
-                className="inline-flex min-h-[36px] items-center text-[13px] font-semibold text-ink/60 underline decoration-white/50 underline-offset-4 transition hover:text-ink"
+                className="inline-flex min-h-[36px] items-center text-[13px] font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-4 transition hover:decoration-brand-800"
               >
                 Забыли пароль?
               </Link>
               <button
                 type="button"
                 onClick={goBack}
-                className="inline-flex min-h-[36px] items-center text-[13px] font-semibold text-ink/60 underline decoration-white/50 underline-offset-4 transition hover:text-ink"
+                className="inline-flex min-h-[36px] items-center text-[13px] font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-4 transition hover:decoration-brand-800"
               >
                 ← Вернуться назад
               </button>
             </div>
 
             <div className="flex items-center justify-between pt-1 text-[13.5px]">
-              <span className="text-ink/50">
+              <span className="text-ink/75">
                 {mode === 'signin' ? 'Нет аккаунта?' : 'Письмо с подтверждением придёт на почту'}
               </span>
               <button
@@ -397,7 +397,7 @@ export function AuthPage() {
           </p>
         </div>
         {savedPasskey && !biometryReady ? (
-          <p className="mt-2 text-center text-[12px] text-white/60">
+          <p className="caption-glass mx-auto mt-2 flex text-center text-[12px] font-medium">
             Face ID доступен на устройстве с биометрией и по защищённому соединению.
           </p>
         ) : null}

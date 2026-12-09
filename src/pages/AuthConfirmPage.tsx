@@ -116,7 +116,7 @@ export function AuthConfirmPage() {
               <h1 className="text-[22px] font-semibold tracking-tight text-ink">
                 {recoveryMode || otpType === 'recovery' ? 'Почта подтверждена' : 'Аккаунт активирован'}
               </h1>
-              <p className="mt-2 text-[14.5px] text-ink/65">
+              <p className="mt-2 text-[14.5px] text-ink/82">
                 {recoveryMode || otpType === 'recovery'
                   ? 'Сейчас можно задать новый пароль.'
                   : 'Почта подтверждена. Открываем приложение…'}
@@ -128,7 +128,7 @@ export function AuthConfirmPage() {
                 <SpinnerIcon className="h-8 w-8" />
               </div>
               <h1 className="text-[22px] font-semibold tracking-tight text-ink">Подтверждаем почту…</h1>
-              <p className="mt-2 text-[14.5px] text-ink/65">Это займёт несколько секунд.</p>
+              <p className="mt-2 text-[14.5px] text-ink/82">Это займёт несколько секунд.</p>
             </>
           ) : (
             <>
@@ -136,7 +136,7 @@ export function AuthConfirmPage() {
                 <AlertIcon className="h-7 w-7" />
               </div>
               <h1 className="text-[21px] font-semibold tracking-tight text-ink">Ссылка не сработала</h1>
-              <p className="mt-2 text-[14px] leading-relaxed text-ink/70">
+              <p className="mt-2 text-[14px] leading-relaxed text-ink/85">
                 {message ?? 'Ссылка уже использована или истекла. Запросите новое письмо — оно придёт на вашу почту.'}
               </p>
 

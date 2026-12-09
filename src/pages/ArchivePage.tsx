@@ -69,14 +69,14 @@ export function ArchivePage() {
           </button>
         </div>
       ) : loading ? (
-        <div className="glass flex items-center justify-center gap-2 py-14 text-ink/60">
+        <div className="glass flex items-center justify-center gap-2 py-14 text-ink/80">
           <SpinnerIcon className="h-5 w-5" />
           <span className="text-sm font-medium">Загружаем архив…</span>
         </div>
       ) : groups.length === 0 ? (
         <div className="glass animate-fade-up p-6 text-center sm:p-8">
           <p className="text-[19px] font-semibold text-ink">Архив пока пуст</p>
-          <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-ink/65">
+          <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-ink/82">
             Добавьте первый период обучения — он появится здесь и сгруппируется по году.
           </p>
           <Link to="/add" className="btn btn-primary mt-5 h-[54px] px-6 text-[15px]">
@@ -89,7 +89,7 @@ export function ArchivePage() {
           <section className="glass animate-fade-up p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/50">Всего в архиве</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/72">Всего в архиве</p>
                 <p className="mt-1 text-[15px] font-semibold text-ink">
                   {totals.years} {plural(totals.years, ['год', 'года', 'лет'])} · {totals.periods}{' '}
                   {plural(totals.periods, ['период', 'периода', 'периодов'])} обучения
@@ -132,15 +132,15 @@ export function ArchivePage() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/45">Год</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/65">Год</p>
                     <p className="text-[30px] font-semibold leading-none tracking-tight text-ink">{group.year}</p>
-                    <p className="mt-1.5 text-[12.5px] text-ink/55">
+                    <p className="mt-1.5 text-[12.5px] text-ink/75">
                       {group.periods} {plural(group.periods, ['период', 'периода', 'периодов'])} обучения
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="chip hidden sm:inline-flex">{formatNumber(group.users)} польз.</span>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/45 text-ink/50 transition group-hover:translate-x-0.5 group-hover:text-ink/70">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/45 text-ink/72 transition group-hover:translate-x-0.5 group-hover:text-ink/85">
                       <ChevronRightIcon className="h-4 w-4" />
                     </span>
                   </div>
@@ -152,9 +152,11 @@ export function ArchivePage() {
             ))}
           </div>
 
-          <p className="mt-5 text-center text-[11.5px] text-white/60">
-            Экспорт и печать содержат те же значения, что и на экране
-          </p>
+          <div className="mt-5 flex justify-center">
+            <p className="caption-glass text-[11.5px] font-medium">
+              Экспорт и печать содержат те же значения, что и на экране
+            </p>
+          </div>
         </>
       )}
     </Screen>

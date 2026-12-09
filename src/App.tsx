@@ -30,7 +30,7 @@ function LoadingSplash() {
   return (
     <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 text-white">
       <Logo size="lg" />
-      <div className="flex items-center gap-2 text-[13px] font-medium text-white/80">
+      <div className="caption-glass text-[13px] font-medium">
         <SpinnerIcon className="h-4 w-4" />
         Загружаем приложение…
       </div>
@@ -72,7 +72,7 @@ function ConfirmEmailGate() {
             <MailIcon className="h-7 w-7" />
           </div>
           <h1 className="text-[22px] font-semibold tracking-tight text-ink">Подтвердите почту</h1>
-          <p className="mt-2 text-[14px] leading-relaxed text-ink/70">
+          <p className="mt-2 text-[14px] leading-relaxed text-ink/85">
             Доступ к приложению откроется после перехода по ссылке из письма, отправленного на{' '}
             <span className="font-semibold">{user?.email}</span>.
           </p>

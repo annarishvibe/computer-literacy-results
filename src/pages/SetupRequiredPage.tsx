@@ -23,8 +23,8 @@ export function SetupRequiredPage() {
       <div className="mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-2xl flex-col justify-center py-6">
         <div className="mb-6 flex flex-col items-center text-center">
           <Logo size="lg" />
-          <h1 className="mt-4 text-[17px] font-semibold uppercase tracking-[0.2em] text-white">Компьютерная азбука</h1>
-          <p className="mt-1 text-[13px] uppercase tracking-[0.3em] text-white/80">Итоги</p>
+          <h1 className="mt-4 text-[17px] font-semibold uppercase tracking-[0.2em] text-white drop-shadow-[0_3px_14px_rgba(8,34,92,0.5)]">Компьютерная азбука</h1>
+          <p className="caption-glass mt-2 text-[13px] uppercase tracking-[0.3em]">Итоги</p>
         </div>
 
         <div className="glass glass-strong animate-fade-up rounded-[32px] p-6 shadow-lift sm:p-8">
@@ -34,7 +34,7 @@ export function SetupRequiredPage() {
             </span>
             <div>
               <h2 className="text-[21px] font-semibold tracking-tight text-ink">Нужно подключить Supabase</h2>
-              <p className="text-[13px] text-ink/60">Приложение не нашло параметры подключения к базе данных.</p>
+              <p className="text-[13px] text-ink/80">Приложение не нашло параметры подключения к базе данных.</p>
             </div>
           </div>
 
@@ -69,7 +69,7 @@ export function SetupRequiredPage() {
             </li>
           </ol>
 
-          <div className="mt-4 flex items-start gap-2 rounded-2xl bg-white/40 px-3.5 py-3 text-[12.5px] text-ink/65">
+          <div className="mt-4 flex items-start gap-2 rounded-2xl bg-white/40 px-3.5 py-3 text-[12.5px] text-ink/82">
             <ShieldIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               Используется только публичный anon key. Секретный service_role ключ в приложении не нужен и не

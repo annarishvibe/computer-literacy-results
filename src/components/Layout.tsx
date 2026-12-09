@@ -29,7 +29,7 @@ export function BrandHeader({ compact = false }: { compact?: boolean }) {
     <div className="flex items-center gap-3">
       <Logo size={compact ? 'sm' : 'md'} />
       <div className="leading-tight">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-ink/60 sm:text-[11px]">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-ink/80 sm:text-[11px]">
           Компьютерная азбука
         </p>
         <p className={`${compact ? 'text-base' : 'text-lg'} font-semibold tracking-tight text-ink`}>Итоги</p>
@@ -71,12 +71,12 @@ export function PageTitle({ eyebrow, title, description, back, actions }: PageTi
       </div>
       <div>
         {eyebrow ? (
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">{eyebrow}</p>
+          <p className="caption-glass mb-2 text-[11px] font-semibold uppercase tracking-[0.22em]">{eyebrow}</p>
         ) : null}
-        <h1 className="text-[30px] font-semibold leading-tight tracking-tight text-white drop-shadow-[0_2px_10px_rgba(8,34,92,0.35)] sm:text-[38px]">
+        <h1 className="text-[30px] font-semibold leading-tight tracking-tight text-white drop-shadow-[0_3px_14px_rgba(8,34,92,0.5)] sm:text-[38px]">
           {title}
         </h1>
-        {description ? <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-white/85">{description}</p> : null}
+        {description ? <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-white drop-shadow-[0_1px_8px_rgba(8,34,92,0.45)]">{description}</p> : null}
       </div>
     </header>
   );

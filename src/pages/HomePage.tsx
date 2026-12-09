@@ -78,7 +78,9 @@ export function HomePage() {
   return (
     <Screen>
       <div className="flex items-center justify-between gap-3 animate-fade-up">
-        <BrandHeader />
+        <div className="rounded-[22px] bg-white/60 px-3 py-2 shadow-[0_14px_30px_-24px_rgba(8,34,92,0.85)] backdrop-blur-sm">
+          <BrandHeader />
+        </div>
         <span className="chip hidden sm:inline-flex">
           <SparklesIcon className="h-3.5 w-3.5" />
           {totals.years > 0 ? `${totals.years} ${plural(totals.years, ['год', 'года', 'лет'])} в архиве` : 'Новый аккаунт'}
@@ -86,60 +88,60 @@ export function HomePage() {
       </div>
 
       <section className="mt-7 animate-fade-up sm:mt-10">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/70">Статистика программы</p>
-        <h1 className="mt-2 text-[34px] font-semibold uppercase leading-[0.98] tracking-[-0.01em] text-white drop-shadow-[0_4px_18px_rgba(8,34,92,0.35)] sm:text-[52px]">
+        <p className="caption-glass text-[11px] font-semibold uppercase tracking-[0.24em]">Статистика программы</p>
+        <h1 className="mt-2 text-[34px] font-semibold uppercase leading-[0.98] tracking-[-0.01em] text-white drop-shadow-[0_4px_18px_rgba(8,34,92,0.55)] sm:text-[52px]">
           Компьютерная
           <br />
           азбука
         </h1>
-        <p className="mt-3 text-[15px] font-medium tracking-[0.28em] text-white/85 uppercase">Итоги</p>
+        <p className="mt-3 text-[15px] font-semibold uppercase tracking-[0.28em] text-white drop-shadow-[0_2px_10px_rgba(8,34,92,0.5)]">Итоги</p>
       </section>
 
       <div className="mt-6 grid gap-3 animate-fade-up sm:mt-8 sm:grid-cols-2">
         <Link
           to="/add"
-          className="group relative flex items-center gap-4 overflow-hidden rounded-[26px] border border-white/50 bg-white/18 p-4 backdrop-blur-2xl transition-all duration-300 ease-apple hover:-translate-y-0.5 hover:bg-white/26 active:scale-[0.99] sm:p-5"
+          className="group relative flex items-center gap-4 overflow-hidden rounded-[26px] border border-white/60 bg-white/60 p-4 backdrop-blur-2xl transition-all duration-300 ease-apple hover:-translate-y-0.5 hover:bg-white/70 active:scale-[0.99] sm:p-5"
           style={{
             boxShadow:
               '0 26px 50px -28px rgba(8,34,92,0.8), inset 0 1px 0 rgba(255,255,255,0.75)',
           }}
         >
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] border border-white/60 bg-white/35 text-white shadow-inner">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] border border-white/70 bg-white/65 text-brand-700 shadow-inner">
             <PlusIcon className="h-7 w-7" />
           </span>
           <span className="min-w-0 flex-1 text-left">
-            <span className="block text-[18px] font-semibold tracking-tight text-white">Добавить данные</span>
-            <span className="mt-0.5 block text-[13px] leading-snug text-white/75">Новый период обучения</span>
+            <span className="block text-[18px] font-semibold tracking-tight text-ink">Добавить данные</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-ink/85">Новый период обучения</span>
           </span>
-          <ChevronRightIcon className="h-5 w-5 shrink-0 text-white/60 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <ChevronRightIcon className="h-5 w-5 shrink-0 text-ink/65 transition-transform duration-300 group-hover:translate-x-0.5" />
         </Link>
 
         <Link
           to="/archive"
-          className="group relative flex items-center gap-4 overflow-hidden rounded-[26px] border border-white/50 bg-white/18 p-4 backdrop-blur-2xl transition-all duration-300 ease-apple hover:-translate-y-0.5 hover:bg-white/26 active:scale-[0.99] sm:p-5"
+          className="group relative flex items-center gap-4 overflow-hidden rounded-[26px] border border-white/60 bg-white/60 p-4 backdrop-blur-2xl transition-all duration-300 ease-apple hover:-translate-y-0.5 hover:bg-white/70 active:scale-[0.99] sm:p-5"
           style={{
             boxShadow:
               '0 26px 50px -28px rgba(8,34,92,0.8), inset 0 1px 0 rgba(255,255,255,0.75)',
           }}
         >
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] border border-white/60 bg-white/35 text-white shadow-inner">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[20px] border border-white/70 bg-white/65 text-brand-700 shadow-inner">
             <ArchiveIcon className="h-7 w-7" />
           </span>
           <span className="min-w-0 flex-1 text-left">
-            <span className="block text-[18px] font-semibold tracking-tight text-white">Архив</span>
-            <span className="mt-0.5 block text-[13px] leading-snug text-white/75">
+            <span className="block text-[18px] font-semibold tracking-tight text-ink">Архив</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-ink/85">
               {groups.length > 0 ? `${groups.length} ${plural(groups.length, ['год', 'года', 'лет'])} с данными` : 'Все годы и периоды'}
             </span>
           </span>
-          <ChevronRightIcon className="h-5 w-5 shrink-0 text-white/60 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <ChevronRightIcon className="h-5 w-5 shrink-0 text-ink/65 transition-transform duration-300 group-hover:translate-x-0.5" />
         </Link>
       </div>
 
       <section className="mt-5 animate-fade-up sm:mt-6">
         <div className="mb-2.5 flex items-end justify-between gap-3">
-          <h2 className="text-[13px] font-semibold uppercase tracking-[0.16em] text-white/80">Последние итоги</h2>
+          <h2 className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ink/85">Последние итоги</h2>
           {groups.length > 0 ? (
-            <Link to="/archive" className="inline-flex min-h-[36px] items-center text-[13px] font-semibold text-white/85 underline decoration-white/40 underline-offset-4 transition hover:underline">
+            <Link to="/archive" className="inline-flex min-h-[36px] items-center text-[13px] font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-4 transition hover:decoration-brand-800">
               Весь архив
             </Link>
           ) : null}
@@ -157,7 +159,7 @@ export function HomePage() {
               </button>
             </div>
           ) : loading ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-ink/60">
+            <div className="flex items-center justify-center gap-2 py-10 text-ink/80">
               <SpinnerIcon className="h-5 w-5" />
               <span className="text-sm font-medium">Загружаем статистику…</span>
             </div>
@@ -165,7 +167,7 @@ export function HomePage() {
             <>
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/50">Год</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/72">Год</p>
                   <p className="text-[26px] font-semibold tracking-tight text-ink">{latest.year}</p>
                 </div>
                 <Link to={`/archive/${latest.year}`} className="btn btn-ghost h-11 px-4 text-[13.5px]">
@@ -174,7 +176,7 @@ export function HomePage() {
                 </Link>
               </div>
               <MetricGrid users={latest.users} visits={latest.visits} lessons={latest.lessons} />
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/40 pt-3.5 text-[12.5px] text-ink/60">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/40 pt-3.5 text-[12.5px] text-ink/80">
                 <span>
                   {latest.periods} {plural(latest.periods, ['период', 'периода', 'периодов'])} обучения
                 </span>
@@ -183,7 +185,7 @@ export function HomePage() {
                 ) : null}
               </div>
               {groups.length > 1 ? (
-                <p className="mt-2 text-[12px] text-ink/45">
+                <p className="mt-2 text-[12px] text-ink/65">
                   Всего за {totals.years} {plural(totals.years, ['год', 'года', 'лет'])}: {formatNumber(totals.users)}{' '}
                   {pluralUsers(totals.users)}, {formatNumber(totals.visits)}{' '}
                   {plural(totals.visits, ['посещение', 'посещения', 'посещений'])}, {formatNumber(totals.lessons)}{' '}
@@ -197,7 +199,7 @@ export function HomePage() {
                 <SparklesIcon className="h-7 w-7" />
               </span>
               <p className="mt-3 text-[16px] font-semibold text-ink">Пока нет данных</p>
-              <p className="mt-1 max-w-xs text-[13.5px] leading-relaxed text-ink/60">
+              <p className="mt-1 max-w-xs text-[13.5px] leading-relaxed text-ink/80">
                 Добавьте первый период обучения — итоги за год рассчитаются автоматически.
               </p>
               <Link to="/add" className="btn btn-primary mt-4 h-[50px] px-6 text-[15px]">
@@ -217,7 +219,7 @@ export function HomePage() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[15px] font-semibold text-ink">{email || 'Аккаунт'}</p>
-              <p className="mt-0.5 text-[12.5px] text-ink/55">
+              <p className="mt-0.5 text-[12.5px] text-ink/75">
                 {registeredAt ? `В аккаунте с ${new Date(registeredAt).toLocaleDateString('ru-RU')}` : 'Личный аккаунт'}
               </p>
             </div>
@@ -234,7 +236,7 @@ export function HomePage() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] font-semibold text-ink">Вход по Face ID</p>
-                <p className="text-[12px] leading-snug text-ink/55">
+                <p className="text-[12px] leading-snug text-ink/75">
                   {passkeyEnabled
                     ? 'Включён на этом устройстве'
                     : biometryAvailable
@@ -248,8 +250,8 @@ export function HomePage() {
                 disabled={biometryBusy || (!biometryAvailable && !passkeyEnabled)}
                 className={`h-10 shrink-0 rounded-full px-4 text-[13px] font-semibold transition active:scale-95 ${
                   passkeyEnabled
-                    ? 'bg-white/60 text-ink/70 hover:bg-white/80'
-                    : 'bg-brand-600/85 text-white shadow-md shadow-brand-700/25 hover:bg-brand-600 disabled:bg-white/40 disabled:text-ink/40 disabled:shadow-none'
+                    ? 'bg-white/60 text-ink/85 hover:bg-white/80'
+                    : 'bg-brand-600/85 text-white shadow-md shadow-brand-700/25 hover:bg-brand-600 disabled:bg-white/40 disabled:text-ink/60 disabled:shadow-none'
                 }`}
               >
                 {biometryBusy ? (
@@ -268,7 +270,7 @@ export function HomePage() {
               disabled={logoutBusy}
               className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition hover:bg-white/30 active:scale-[0.995]"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/55 text-ink/70">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/55 text-ink/85">
                 {logoutBusy ? <SpinnerIcon className="h-[18px] w-[18px]" /> : <LogOutIcon className="h-[18px] w-[18px]" />}
               </span>
               <span className="flex-1 text-[14px] font-semibold text-ink">

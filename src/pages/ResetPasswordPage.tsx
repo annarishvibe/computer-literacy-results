@@ -44,7 +44,7 @@ export function ResetPasswordPage() {
       <div className="mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-[440px] flex-col justify-center py-6">
         <div className="mb-6 flex flex-col items-center text-center">
           <Logo size="lg" />
-          <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/80">
+          <p className="caption-glass mt-3 text-[11px] font-semibold uppercase tracking-[0.24em]">
             Компьютерная азбука
           </p>
         </div>
@@ -56,7 +56,7 @@ export function ResetPasswordPage() {
                 <AlertIcon className="h-7 w-7" />
               </div>
               <h1 className="text-[22px] font-semibold tracking-tight text-ink">Ссылка недействительна</h1>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/70">
+              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/85">
                 Ссылка для восстановления пароля истекла или уже была использована. Запросите новую ссылку.
               </p>
               <Link to="/forgot-password" className="btn btn-primary mt-5 h-[54px] w-full text-[15px]">
@@ -69,12 +69,12 @@ export function ResetPasswordPage() {
                 <CheckIcon className="h-8 w-8" />
               </div>
               <h1 className="text-[23px] font-semibold tracking-tight text-ink">Пароль обновлён</h1>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/70">Открываем главный экран…</p>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/85">Открываем главный экран…</p>
             </div>
           ) : (
             <>
               <h1 className="text-[24px] font-semibold tracking-tight text-ink">Новый пароль</h1>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/65">
+              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/82">
                 Придумайте новый пароль для входа в аккаунт. Минимум 6 символов.
               </p>
               <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
@@ -105,12 +105,26 @@ export function ResetPasswordPage() {
                   {busy ? 'Сохраняем…' : 'Сохранить пароль'}
                 </button>
               </form>
-              <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12px] text-ink/50">
+              <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12px] text-ink/80">
                 <ShieldIcon className="h-3.5 w-3.5" />
                 Пароль передаётся по защищённому соединению
               </p>
             </>
           )}
+        </div>
+
+        <div className="mx-auto mt-5 w-fit max-w-full rounded-2xl bg-white/55 px-4 py-2.5 text-center text-[12px] leading-relaxed text-ink/80 shadow-[0_10px_24px_-18px_rgba(8,34,92,0.55)] backdrop-blur-sm">
+          <p>
+            Разработчик:{' '}
+            <a
+              href="https://github.com/annarishvibe"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-2 transition hover:decoration-brand-800"
+            >
+              Аришина А.А.
+            </a>
+          </p>
         </div>
       </div>
     </Screen>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Screen } from '../components/Layout';
 import { TextField } from '../components/TextField';
-import { AlertIcon, CheckIcon, MailIcon, SpinnerIcon } from '../components/Icons';
+import { AlertIcon, CheckIcon, MailIcon, ShieldIcon, SpinnerIcon } from '../components/Icons';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -51,7 +51,7 @@ export function ForgotPasswordPage() {
                 <MailIcon className="h-8 w-8" />
               </div>
               <h1 className="text-[24px] font-semibold tracking-tight text-ink">Письмо отправлено</h1>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/70">
+              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/85">
                 Если аккаунт с адресом <span className="font-semibold text-ink">{email}</span> существует, мы
                 отправили ссылку для создания нового пароля. Ссылка действует ограниченное время.
               </p>
@@ -62,7 +62,7 @@ export function ForgotPasswordPage() {
           ) : (
             <>
               <h1 className="text-[26px] font-semibold tracking-tight text-ink">Восстановление пароля</h1>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/65">
+              <p className="mt-2 text-[14.5px] leading-relaxed text-ink/82">
                 Укажите почту, на которую зарегистрирован аккаунт. Мы отправим ссылку для создания нового
                 пароля.
               </p>
@@ -92,6 +92,24 @@ export function ForgotPasswordPage() {
               </form>
             </>
           )}
+        </div>
+
+        <div className="mx-auto mt-5 w-fit max-w-full rounded-2xl bg-white/55 px-4 py-2.5 text-center text-[12px] leading-relaxed text-ink/80 shadow-[0_10px_24px_-18px_rgba(8,34,92,0.55)] backdrop-blur-sm">
+          <p className="flex items-center justify-center gap-1.5">
+            <ShieldIcon className="h-3.5 w-3.5" />
+            Данные хранятся в защищённом облаке Supabase
+          </p>
+          <p className="mt-1">
+            Разработчик:{' '}
+            <a
+              href="https://github.com/annarishvibe"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-brand-800 underline decoration-brand-800/40 underline-offset-2 transition hover:decoration-brand-800"
+            >
+              Аришина А.А.
+            </a>
+          </p>
         </div>
       </div>
     </Screen>

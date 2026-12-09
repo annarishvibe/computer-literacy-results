@@ -50,7 +50,7 @@ export function TextField({
       </label>
       <div className="relative">
         {icon ? (
-          <span className="pointer-events-none absolute left-[14px] top-1/2 -translate-y-1/2 text-ink/40">{icon}</span>
+          <span className="pointer-events-none absolute left-[14px] top-1/2 -translate-y-1/2 text-ink/60">{icon}</span>
         ) : null}
         <input
           id={id}
@@ -72,14 +72,14 @@ export function TextField({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
         />
-        {suffix ? <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[13px] font-medium text-ink/45">{suffix}</span> : null}
+        {suffix ? <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[13px] font-medium text-ink/65">{suffix}</span> : null}
       </div>
       {error ? (
         <p id={`${id}-error`} className="mt-1.5 text-[13px] font-medium text-red-700">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="mt-1.5 text-[12.5px] text-ink/55">
+        <p id={`${id}-hint`} className="mt-1.5 text-[12.5px] text-ink/75">
           {hint}
         </p>
       ) : null}

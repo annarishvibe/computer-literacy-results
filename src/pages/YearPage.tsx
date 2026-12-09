@@ -59,7 +59,7 @@ export function YearPage() {
     return (
       <Screen>
         <PageTitle title="Загрузка…" back={<Link to="/archive" className="btn btn-ghost h-11 px-3.5 text-sm font-semibold">← Архив</Link>} />
-        <div className="glass flex items-center justify-center gap-2 py-14 text-ink/60">
+        <div className="glass flex items-center justify-center gap-2 py-14 text-ink/80">
           <SpinnerIcon className="h-5 w-5" />
           <span className="text-sm font-medium">Загружаем данные…</span>
         </div>
@@ -71,7 +71,7 @@ export function YearPage() {
     return (
       <Screen>
         <PageTitle title="Год не найден" description="В архиве нет записей за этот год." />
-        {error ? <p className="mb-4 text-[13.5px] text-white/85">{error}</p> : null}
+        {error ? <p className="mb-4 text-[13.5px] font-medium text-white drop-shadow-[0_1px_6px_rgba(8,34,92,0.45)]">{error}</p> : null}
         <div className="grid gap-3 sm:grid-cols-2">
           <button type="button" onClick={() => navigate('/archive')} className="btn btn-ghost h-[54px] text-[15px]">
             Открыть архив
@@ -115,15 +115,15 @@ export function YearPage() {
       />
 
       <section className="glass animate-fade-up p-4 sm:p-5">
-        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/50">Итоги за {group.year} год</p>
+        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/72">Итоги за {group.year} год</p>
         <MetricGrid users={group.users} visits={group.visits} lessons={group.lessons} />
-        <p className="mt-3 text-[12.5px] leading-relaxed text-ink/55">
+        <p className="mt-3 text-[12.5px] leading-relaxed text-ink/75">
           Сумма всех периодов обучения за год. При изменении или удалении записи итоги пересчитываются автоматически.
         </p>
       </section>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <h2 className="text-[13px] font-semibold uppercase tracking-[0.16em] text-white/80">Периоды обучения</h2>
+        <h2 className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ink/85">Периоды обучения</h2>
         <Link to={`/add?year=${group.year}`} className="btn btn-ghost h-10 px-3.5 text-[13px]">
           <PlusIcon className="h-4 w-4" />
           Добавить
@@ -139,11 +139,11 @@ export function YearPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/45">Период</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/65">Период</p>
                 <p className="text-[15.5px] font-semibold tracking-tight text-ink">
                   {formatDateRange(entry.start_date, entry.end_date)}
                 </p>
-                <p className="mt-0.5 text-[12px] text-ink/50">
+                <p className="mt-0.5 text-[12px] text-ink/72">
                   {formatDate(entry.start_date)} — {formatDate(entry.end_date)} · добавлено{' '}
                   {new Date(entry.created_at).toLocaleDateString('ru-RU')}
                 </p>
@@ -151,7 +151,7 @@ export function YearPage() {
               <div className="flex shrink-0 gap-1.5">
                 <Link
                   to={`/edit/${entry.id}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/45 text-ink/70 transition hover:bg-white/65 hover:text-ink active:scale-95"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/45 text-ink/85 transition hover:bg-white/65 hover:text-ink active:scale-95"
                   aria-label="Редактировать запись"
                   title="Редактировать"
                 >
@@ -171,15 +171,15 @@ export function YearPage() {
 
             <div className="mt-3 grid grid-cols-3 gap-2">
               <div className="rounded-xl bg-white/35 px-2.5 py-2">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink/45">Пользователи</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink/65">Пользователи</p>
                 <p className="mt-0.5 text-[17px] font-semibold text-ink">{formatNumber(entry.users_count)}</p>
               </div>
               <div className="rounded-xl bg-white/35 px-2.5 py-2">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink/45">Посещения</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink/65">Посещения</p>
                 <p className="mt-0.5 text-[17px] font-semibold text-ink">{formatNumber(entry.visits_count)}</p>
               </div>
               <div className="rounded-xl bg-white/35 px-2.5 py-2">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink/45">Занятия</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink/65">Занятия</p>
                 <p className="mt-0.5 text-[17px] font-semibold text-ink">{formatNumber(entry.lessons_count)}</p>
               </div>
             </div>
@@ -190,7 +190,7 @@ export function YearPage() {
       <section className="glass mt-4 animate-fade-up p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/50">Общие итоги за год</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/72">Общие итоги за год</p>
             <p className="mt-1 text-[14px] font-semibold text-ink">{group.year} год</p>
           </div>
           <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-3 sm:max-w-md">
@@ -213,7 +213,7 @@ export function YearPage() {
       </div>
 
       {error ? (
-        <p className="mt-4 flex items-center gap-2 text-[12.5px] text-white/85">
+        <p className="caption-glass mt-4 text-[12.5px] font-medium">
           <AlertIcon className="h-4 w-4" />
           {error}
         </p>

@@ -49,23 +49,23 @@ export function PrintPage() {
 
       <div className="glass print-sheet p-6 sm:p-8">
         <header className="border-b border-ink/15 pb-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/50">Компьютерная азбука</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/72">Компьютерная азбука</p>
           <h1 className="mt-1 text-[26px] font-semibold tracking-tight text-ink">
             {onlyYear ? `Итоги за ${onlyYear} год` : 'Годовые итоги'}
           </h1>
-          <p className="mt-1 text-[12.5px] text-ink/55">Сформировано: {generatedAt}</p>
+          <p className="mt-1 text-[12.5px] text-ink/75">Сформировано: {generatedAt}</p>
         </header>
 
         {loading ? (
-          <p className="py-8 text-center text-[14px] text-ink/60">Загружаем данные…</p>
+          <p className="py-8 text-center text-[14px] text-ink/80">Загружаем данные…</p>
         ) : visibleGroups.length === 0 ? (
-          <p className="py-8 text-center text-[14px] text-ink/60">Нет данных для печати.</p>
+          <p className="py-8 text-center text-[14px] text-ink/80">Нет данных для печати.</p>
         ) : (
           <>
             <section className="mt-5">
-              <h2 className="mb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink/55">Сводка</h2>
+              <h2 className="mb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink/75">Сводка</h2>
               <MetricGrid users={totals.users} visits={totals.visits} lessons={totals.lessons} />
-              <p className="mt-2 text-[12px] text-ink/55">
+              <p className="mt-2 text-[12px] text-ink/75">
                 {totals.years} {plural(totals.years, ['год', 'года', 'лет'])} · {totals.periods}{' '}
                 {plural(totals.periods, ['период', 'периода', 'периодов'])} обучения
               </p>
@@ -75,14 +75,14 @@ export function PrintPage() {
               <section key={group.year} className="mt-6 break-inside-avoid">
                 <div className="mb-2 flex items-baseline justify-between gap-3 border-b border-ink/15 pb-1.5">
                   <h2 className="text-[20px] font-semibold tracking-tight text-ink">{group.year} год</h2>
-                  <p className="text-[12px] text-ink/55">
+                  <p className="text-[12px] text-ink/75">
                     {group.periods} {plural(group.periods, ['период', 'периода', 'периодов'])} обучения
                   </p>
                 </div>
 
                 <table className="w-full border-collapse text-[12.5px]">
                   <thead>
-                    <tr className="text-left text-[10.5px] uppercase tracking-[0.08em] text-ink/50">
+                    <tr className="text-left text-[10.5px] uppercase tracking-[0.08em] text-ink/72">
                       <th className="py-1.5 pr-2 font-semibold">Период обучения</th>
                       <th className="py-1.5 px-2 text-right font-semibold">Пользователи</th>
                       <th className="py-1.5 px-2 text-right font-semibold">Посещения</th>
@@ -119,7 +119,7 @@ export function PrintPage() {
           </>
         )}
 
-        <footer className="mt-8 border-t border-ink/15 pt-3 text-[10.5px] text-ink/45">
+        <footer className="mt-8 border-t border-ink/15 pt-3 text-[10.5px] text-ink/65">
           Компьютерная азбука · Итоги — статистика программы по годам
         </footer>
       </div>

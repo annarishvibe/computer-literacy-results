@@ -262,7 +262,7 @@ export function EntryFormPage() {
 
       <form onSubmit={handleSubmit} noValidate className="glass animate-fade-up p-4 sm:p-6">
         {loadingEntry ? (
-          <div className="flex items-center justify-center gap-2 py-16 text-ink/60">
+          <div className="flex items-center justify-center gap-2 py-16 text-ink/80">
             <SpinnerIcon />
             <span className="text-sm font-medium">Загружаем запись…</span>
           </div>
@@ -310,7 +310,7 @@ export function EntryFormPage() {
             </div>
 
             {form.start && form.end && form.end >= form.start ? (
-              <p className="mt-2.5 flex items-center gap-1.5 text-[12.5px] text-ink/55">
+              <p className="mt-2.5 flex items-center gap-1.5 text-[12.5px] text-ink/75">
                 <CalendarIcon className="h-3.5 w-3.5" />
                 Период: {formatDateRange(form.start, form.end)}
                 {crossYear ? ' · переходит на следующий год' : ''}
@@ -367,7 +367,7 @@ export function EntryFormPage() {
 
             {previewReady ? (
               <div className="mt-5 rounded-2xl border border-white/50 bg-white/35 px-4 py-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/50">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/72">
                   Итоги за {form.year} год с учётом этой записи
                 </p>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink/75">
